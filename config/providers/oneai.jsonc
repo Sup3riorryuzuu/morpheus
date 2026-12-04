@@ -1,0 +1,62 @@
+// OneAI — custom OpenAI-compatible provider, migrated from the OpenCode configuration.
+//
+// Source: opencode/opencode.json `providers.oneai`
+//   package  "@opencode/ai/providers/openai-compatible"   (kept verbatim)
+//   baseURL  "https://api.oneaiapikey.com/v1"             (kept verbatim)
+//   provider ids, model ids and display names             (kept verbatim, 40 models)
+//
+// CREDENTIAL: the source referenced the key as {file:./secrets/oneai.key}. That file was NOT
+// present in the archive, so no value was ever seen or copied. MORPHEUS never reads secret
+// files itself; the credential is a reference to the environment variable named below, and the
+// generated OpenCode config emits {env:ONEAI_API_KEY}. Export it before starting the runtime.
+//
+// Model capability metadata (limit, capabilities) is intentionally absent: none of it was
+// recorded in the source, and MORPHEUS does not invent values it cannot verify. Add it when it
+// is known from the provider's catalogue.
+{
+  "id": "oneai",
+  "name": "OneAI",
+  "package": "@opencode/ai/providers/openai-compatible",
+  "protocol": "openai-compatible",
+  "baseURL": "https://api.oneaiapikey.com/v1",
+  "credentials": { "env": "ONEAI_API_KEY" },
+  "models": {
+    "auto": { "name": "Auto (best available)", "role": "router" },
+    "auto:best": { "name": "Auto (best quality)", "role": "router" },
+    "auto:cheap": { "name": "Auto (cheapest)", "role": "router" },
+    "beam-1-0:free": { "name": "Beam 1.0" },
+    "dealignai-deepseek-v4.1-flash-uncensored-fp8:free": { "name": "Dealign DeepSeek V4.1 Flash (uncensored)" },
+    "dealignai-glm-5.3-flash-uncensored-fp8:free": { "name": "Dealign GLM 5.3 Flash (uncensored)" },
+    "dealignai-glm-5.3-uncensored-fp8:free": { "name": "Dealign GLM 5.3 (uncensored)" },
+    "deepseek-deepseek-v4.1-flash:free": { "name": "DeepSeek V4.1 Flash" },
+    "deepseek-v4-flash-0731-1:free": { "name": "DeepSeek V4 Flash 0731" },
+    "ernie-5.5-flash-preview:free": { "name": "ERNIE 5.5 Flash Preview" },
+    "ernie-5.5-flash-preview-2:free": { "name": "ERNIE 5.5 Flash Preview 2" },
+    "flint-v1.0-2:free": { "name": "Flint v1.0" },
+    "glm-4.6v-flash:free": { "name": "GLM 4.6V Flash" },
+    "glm-4.7-flash:free": { "name": "GLM 4.7 Flash" },
+    "gpt-6-luna:free": { "name": "GPT-6 Luna" },
+    "hy4-flash:free": { "name": "HY4 Flash" },
+    "laguna-xs-2.1:free": { "name": "Laguna XS 2.1" },
+    "lfm-3-1-7b:free": { "name": "LFM 3 7B" },
+    "longcat-2.5:free": { "name": "LongCat 2.5" },
+    "minimaxai-minimax-m3-1-flash:free": { "name": "MiniMax M3.1 Flash" },
+    "moonshotai-kimi-k3.1-pro:free": { "name": "Kimi K3.1 Pro" },
+    "nemotron-3.5-super-vl:free": { "name": "Nemotron 3.5 Super VL" },
+    "nemotron-3.5-super-vl-2:free": { "name": "Nemotron 3.5 Super VL 2" },
+    "nemotron-3-5-lightning:free": { "name": "Nemotron 3.5 Lightning" },
+    "nemotron-3-5-lightning-1:free": { "name": "Nemotron 3.5 Lightning 1" },
+    "nemotron-3-nano-omni-30b-a3b-reasoning:free": { "name": "Nemotron 3 Nano Omni 30B (reasoning)" },
+    "nemotron-3-nano-omni-30b-a3b-reasoning-1:free": { "name": "Nemotron 3 Nano Omni 30B (reasoning) 1" },
+    "nvidia-deepseek-v4-1-flash:free": { "name": "NVIDIA DeepSeek V4.1 Flash" },
+    "nvidia-nemotron-3-ultra-550b-a55b:free": { "name": "Nemotron 3 Ultra 550B" },
+    "nvidia-nemotron-3-ultra-550b-a55b-1:free": { "name": "Nemotron 3 Ultra 550B 1" },
+    "nvidia-nemotron-3-ultra-550b-a55b-3:free": { "name": "Nemotron 3 Ultra 550B 3" },
+    "qwen3.8-27b-uncensored:free": { "name": "Qwen 3.8 27B (uncensored)" },
+    "qwen-qwen3.8-27b:free": { "name": "Qwen 3.8 27B" },
+    "solar-mini4:free": { "name": "Solar Mini 4" },
+    "stepaudio-3-chat-preview:free": { "name": "StepAudio 3 Chat Preview" },
+    "z-ai-glm-5.3:free": { "name": "GLM 5.3" },
+    "z-ai-glm-5.3-flash:free": { "name": "GLM 5.3 Flash" }
+  }
+}

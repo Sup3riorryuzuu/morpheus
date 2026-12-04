@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "default": "ask",
+  "levels": {
+    "L1": {
+      "effect": "allow",
+      "description": "Automatic: reading, planning, workspace edits, local calculations, trusted tests",
+      "rules": [
+        { "action": "read", "resource": "*" },
+        { "action": "edit", "resource": "*" },
+        { "action": "subagent", "resource": "*" },
+        { "action": "question", "resource": "*" },
+        { "action": "skill", "resource": "*" },
+        { "action": "morpheus_*", "resource": "*" },
+        { "action": "shell", "resource": "pwd" },
+        { "action": "shell", "resource": "ls *" },
+        { "action": "shell", "resource": "echo *" },
+        { "action": "shell", "resource": "wc *" },
+        { "action": "shell", "resource": "rg *" },
+        { "action": "shell", "resource": "grep *" },
+        { "action": "shell", "resource": "git status *" },
+        { "action": "shell", "resource": "git diff *" },
+        { "action": "shell", "resource": "git log *" },
+        { "action": "shell", "resource": "git show *" },
+        { "action": "shell", "resource": "node --test *" },
+        { "action": "shell", "resource": "npm test *" },
+        { "action": "shell", "resource": "bun test *" },
+        { "action": "shell", "resource": "deno test *" },
+        { "action": "shell", "resource": "cargo test *" },
+        { "action": "shell", "resource": "cargo check *" },
+        { "action": "shell", "resource": "cargo clippy *" },
+        { "action": "shell", "resource": "pytest *" },
+        { "action": "shell", "resource": "python3 -m pytest *" }
+      ]
+    },
+    "L2": {
+      "effect": "ask",
+      "description": "Approval required: installs, deletion, downloads, outside-workspace access, external transfer, config changes",
+      "rules": [
+        { "action": "external_directory", "resource": "*" },
+        { "action": "webfetch", "resource": "*" },
+        { "action": "websearch", "resource": "*" },
+        { "action": "skill", "resource": "*@sha256:*" },
+        { "action": "read", "resource": "*.env.test" },
+        { "action": "read", "resource": "*.env.testing" },
+        { "action": "read", "resource": "*.env.staging" },
+        { "action": "read", "resource": "*.env.stage" },
+        { "action": "read", "resource": "*.env.ci" },
+        { "action": "read", "resource": "*.env.prod" },
+        { "action": "read", "resource": "*.env.dev" },
+        { "action": "read", "resource": "*.env.qa" },
+        { "action": "read", "resource": "*.env.preview" },
+        { "action": "read", "resource": "*.env.secret" },
+        { "action": "read", "resource": "*.env.secrets" },
+        { "action": "read", "resource": "*.env.keys" },
+        { "action": "read", "resource": "*.env.vault" },
+        { "action": "read", "resource": "*.env.old" },
+        { "action": "read", "resource": "*.env.bak" },
+        { "action": "read", "resource": "*.env.backup" },
+        { "action": "read", "resource": "*.env.*.local" },
+        { "action": "shell", "resource": "rm *" },
+        { "action": "shell", "resource": "rmdir *" },
+        { "action": "shell", "resource": "Remove-Item *" },
+        { "action": "shell", "resource": "del *" },
+        { "action": "shell", "resource": "erase *" },
+        { "action": "shell", "resource": "rd *" },
+        { "action": "shell", "resource": "npm install *" },
+        { "action": "shell", "resource": "npm i *" },
+        { "action": "shell", "resource": "bun add *" },
+        { "action": "shell", "resource": "bun install *" },
+        { "action": "shell", "resource": "pip install *" },
+        { "action": "shell", "resource": "pip3 install *" },
+        { "action": "shell", "resource": "cargo add *" },
+        { "action": "shell", "resource": "cargo install *" },
+        { "action": "shell", "resource": "pacman *" },
+        { "action": "shell", "resource": "yay *" },
+        { "action": "shell", "resource": "curl *" },
+        { "action": "shell", "resource": "wget *" },
+        { "action": "shell", "resource": "git push *" },
+        { "action": "shell", "resource": "git commit *" },
+        { "action": "shell", "resource": "git reset *" },
+        { "action": "shell", "resource": "git clean *" },
+        { "action": "shell", "resource": "chmod *" },
+        { "action": "shell", "resource": "chown *" },
+        { "action": "shell", "resource": "systemctl *" }
+      ]
+    },
+    "L3": {
+      "effect": "deny",
+      "description": "Restricted: secrets, broad destructive operations, privilege escalation. Denied by default and not overridable by any agent profile.",
+      "rules": [
+        { "action": "read", "resource": "*.env" },
+        { "action": "read", "resource": "*.env.local" },
+        { "action": "read", "resource": "*.env.production" },
+        { "action": "read", "resource": "*.env.development" },
+        { "action": "read", "resource": "*.pem" },
+        { "action": "read", "resource": "*.key" },
+        { "action": "read", "resource": "*id_rsa*" },
+        { "action": "read", "resource": "*id_ed25519*" },
+        { "action": "read", "resource": "*/.ssh/*" },
+        { "action": "read", "resource": "*/.aws/credentials" },
+        { "action": "read", "resource": "*/.gnupg/*" },
+        { "action": "read", "resource": "*.kdbx" },
+        { "action": "edit", "resource": "*.env" },
+        { "action": "edit", "resource": "*.env.local" },
+        { "action": "edit", "resource": "*.pem" },
+        { "action": "edit", "resource": "*.key" },
+        { "action": "edit", "resource": "*/.ssh/*" },
+        { "action": "shell", "resource": "sudo *" },
+        { "action": "shell", "resource": "su *" },
+        { "action": "shell", "resource": "doas *" },
+        { "action": "shell", "resource": "rm -rf *" },
+        { "action": "shell", "resource": "rm -fr *" },
+        { "action": "shell", "resource": "rm -r *" },
+        { "action": "shell", "resource": "rm -recurse *" },
+        { "action": "shell", "resource": "Remove-Item *-Recurse*" },
+        { "action": "shell", "resource": "Remove-Item * -Recurse*" },
+        { "action": "shell", "resource": "del /s *" },
+        { "action": "shell", "resource": "rmdir /s *" },
+        { "action": "shell", "resource": "format *" },
+        { "action": "shell", "resource": "diskpart *" },
+        { "action": "shell", "resource": "dd *" },
+        { "action": "shell", "resource": "mkfs*" },
+        { "action": "shell", "resource": "shutdown *" },
+        { "action": "shell", "resource": "reboot *" },
+        { "action": "shell", "resource": "git push --force*" },
+        { "action": "shell", "resource": "git push -f*" },
+        { "action": "shell", "resource": "curl * | sh*" },
+        { "action": "shell", "resource": "curl * | bash*" },
+        { "action": "shell", "resource": "wget * | sh*" },
+        { "action": "shell", "resource": "wget * | bash*" }
+      ]
+    }
+  },
+  "profiles": {
+    "leader": {
+      "description": "Coordinates and delegates; never edits files or runs commands itself.",
+      "rules": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "analyst": {
+      "description": "Pure analysis (Gambler): no edits, no shell.",
+      "rules": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "researcher": {
+      "description": "Scientist: edits and shell need approval; computation goes through the MORPHEUS MCP tools.",
+      "rules": [
+        { "action": "edit", "resource": "*", "effect": "ask" },
+        { "action": "shell", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "reviewer": {
+      "description": "Architect: reads and analyzes; never edits.",
+      "rules": [
+        { "action": "edit", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "auditor": {
+      "description": "Imported reviewer: reads and reports; never edits, and mutating shell commands need approval.",
+      "rules": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "web-researcher": {
+      "description": "Imported researcher: web and documentation research; never edits.",
+      "rules": [
+        { "action": "edit", "resource": "*", "effect": "deny" }
+      ]
+    },
+    "builder": {
+      "description": "Programmer: default level policy, no extra restriction.",
+      "rules": []
+    }
+  }
+}

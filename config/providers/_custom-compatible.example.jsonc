@@ -1,0 +1,28 @@
+// TEMPLATE — not loaded (the leading underscore keeps loaders out) and not migrated data.
+//
+// Copy this file to config/providers/<your-id>.jsonc and replace every PLACEHOLDER with a real
+// value from the provider's documentation. MORPHEUS rejects placeholders and inline credentials,
+// so the copy cannot be generated into a config until it is genuinely filled in.
+//
+// This is the MORPHEUS-native path for gateways, vLLM, LM Studio, a local llama-server or any
+// OpenAI-compatible endpoint. Built-in providers shipped by the runtime (OpenAI, Anthropic,
+// Google Gemini, DeepSeek, Mistral, Groq, OpenRouter, Ollama, xAI, Azure, Bedrock, Vertex, GitHub
+// Copilot, OpenCode Zen, LM Studio, vLLM) need no entry here — see docs/PROVIDERS.md.
+{
+  "id": "my-gateway",
+  "name": "My Gateway",
+  "package": "@opencode/ai/providers/openai-compatible",
+  "protocol": "openai-compatible",
+  "baseURL": "https://PLACEHOLDER.example.com/v1",
+  "credentials": { "env": "MY_GATEWAY_API_KEY" },
+  "headers": { "X-Team": "PLACEHOLDER" },
+  "models": {
+    "PLACEHOLDER-model-id": {
+      "name": "PLACEHOLDER display name",
+      // Optional metadata. Omit what you do not know; do not guess.
+      "limit": { "context": 200000, "output": 16000 },
+      "capabilities": { "tools": true, "vision": false, "streaming": true },
+      "role": "coding"
+    }
+  }
+}

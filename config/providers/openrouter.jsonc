@@ -1,0 +1,21 @@
+// OpenRouter — migrated from the OpenCode configuration (appears in opencode.json.bak2 and later).
+//
+// Source: opencode/opencode.json `providers.openrouter`
+//   name "OpenRouter", env ["OPENROUTER_API_KEY"], settings.apiKey {file:./secrets/openrouter.key}
+//
+// OpenRouter is a provider OpenCode ships built in (see docs/ARCHITECTURE.md), so no package,
+// base URL or model catalogue is declared here: the source declared none either, and MORPHEUS
+// does not invent endpoint or model data. `builtin: true` tells the registry that the runtime
+// supplies the transport and catalogue.
+//
+// CREDENTIAL: converted from {file:...} to a reference to OPENROUTER_API_KEY. The key file in the
+// archive was never read; configure the variable freshly (see docs/PROVIDERS.md).
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "builtin": true,
+  "protocol": "openai-compatible",
+  "baseURL": "https://openrouter.ai/api/v1",
+  "credentials": { "env": "OPENROUTER_API_KEY" },
+  "models": {}
+}

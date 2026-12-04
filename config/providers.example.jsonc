@@ -1,0 +1,31 @@
+// SUPERSEDED (2026-11-29): the authoritative, validated provider definitions now live in
+// config/providers/*.jsonc and are compiled by `node scripts/build-config.mjs`. Start from
+// config/providers/_custom-compatible.example.jsonc instead. This file is kept as a reference
+// for the raw shape of the `providers` key and is not read by any build step.
+//
+// Example provider entries for the `providers` key of an OpenCode config (v2 schema:
+// packages/schema/src/config/provider.ts). NOT applied automatically: copy what you need into
+// your own opencode.jsonc. Never put API keys in this file; name an environment variable in
+// `env` and export it in your shell.
+//
+// UNVERIFIED: key names follow the schema source; this has not been loaded by a running OpenCode.
+{
+  "providers": {
+    // Any OpenAI-compatible endpoint (gateways, vLLM, LM Studio, a local llama-server, ...).
+    "my-gateway": {
+      "name": "My Gateway",
+      "package": "@ai-sdk/openai-compatible",
+      "env": ["MY_GATEWAY_API_KEY"],
+      "settings": { "baseURL": "https://gateway.example.com/v1" },
+      "headers": { "X-Team": "research" },
+      "models": {
+        "reasoning-large": { "name": "Large reasoning model", "limit": { "context": 200000, "output": 16000 } },
+        "coder-fast": { "name": "Fast coding model" }
+      }
+    }
+  }
+  // Built-in providers (OpenRouter, OpenAI, Anthropic, Google, DeepSeek, Mistral, Groq, xAI,
+  // Bedrock, Vertex, Azure, GitHub Copilot, OpenCode Zen, Ollama, LM Studio, vLLM) ship with
+  // OpenCode and are connected through its own credential flow. Per-agent models are set with
+  // `node scripts/build-config.mjs --model ultimate-programmer=<provider>/<model>`.
+}

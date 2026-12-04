@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "migration": "OpenCode configuration, skills and ecosystem into MORPHEUS",
+  "date": "2026-11-29",
+  "source": {
+    "archive": "Project.zip",
+    "extractedAt": "../opencode",
+    "gitHead": "eeffd91",
+    "gitCommits": ["1ed5cdd Upgrade OpenCode config to V2 and harden setup", "eeffd91 Rename skill/ to skills/ for standard discovery"],
+    "configurationFiles": ["opencode.json", "opencode.json.bak", "opencode.json.bak2", "AGENTS.md", "service.json"],
+    "note": "Backups were compared, not imported: .bak had oneai only, .bak2 added openrouter, opencode.json added ollama."
+  },
+  "resources": [
+    {
+      "type": "provider",
+      "source": "opencode/opencode.json#providers.oneai",
+      "destination": "config/providers/oneai.jsonc",
+      "action": "adapted",
+      "notes": "id, name, package, baseURL and all 37 models kept verbatim. apiKey {file:./secrets/oneai.key} replaced by credentials.env=ONEAI_API_KEY."
+    },
+    {
+      "type": "provider",
+      "source": "opencode/opencode.json#providers.openrouter",
+      "destination": "config/providers/openrouter.jsonc",
+      "action": "adapted",
+      "notes": "builtin provider; no package/baseURL/models invented. apiKey {file:} replaced by OPENROUTER_API_KEY."
+    },
+    {
+      "type": "provider",
+      "source": "opencode/opencode.json#providers.ollama",
+      "destination": "config/providers/ollama.jsonc",
+      "action": "adapted",
+      "notes": "baseURL https://ollama.com/v1 kept. apiKey {file:} replaced by OLLAMA_API_KEY."
+    },
+    {
+      "type": "models",
+      "source": "opencode/opencode.json#providers.oneai.models",
+      "destination": "config/providers/oneai.jsonc#models",
+      "action": "migrated",
+      "notes": "37 model ids and display names, verified id-for-id and name-for-name against the archive."
+    },
+    {
+      "type": "settings",
+      "source": "opencode/opencode.json#model,update,share,formatter,lsp,snapshots,compaction,watcher,tool_output,media,experimental",
+      "destination": "config/platform.jsonc",
+      "action": "migrated",
+      "notes": "values unchanged. default_agent \"build\" was not migrated (see excluded)."
+    },
+    {
+      "type": "mcp",
+      "source": "opencode/opencode.json#mcp.servers",
+      "destination": "config/mcp/servers.jsonc",
+      "action": "adapted",
+      "notes": "7 servers. cmd /c spawn shims removed; the original absolute home-directory path replaced by {home}; credentials as {env:VAR}; disabled states preserved (notion, sentry, supabase, stripe)."
+    },
+    {
+      "type": "permissions",
+      "source": "opencode/opencode.json#permissions",
+      "destination": "policy/permissions.json",
+      "action": "adapted",
+      "notes": "Least-privilege translation, not a copy. The allow-all rule was dropped; .env variants ask; Remove-Item, del and rd ask and their recursive forms are denied; format and diskpart denied. L2 25->46, L3 32->40 rules."
+    },
+    {
+      "type": "agents",
+      "source": "opencode/opencode.json#agents.reviewer",
+      "destination": "config/imported-agents/reviewer.md",
+      "action": "adapted",
+      "notes": "opt-in via --imported. Prompt preserved; restrictions enforced by the new auditor profile (edit deny, shell ask) instead of prompt text."
+    },
+    {
+      "type": "agents",
+      "source": "opencode/opencode.json#agents.researcher",
+      "destination": "config/imported-agents/researcher.md",
+      "action": "adapted",
+      "notes": "opt-in via --imported. Prompt preserved; new web-researcher profile denies edits."
+    },
+    {
+      "type": "commands",
+      "source": "opencode/opencode.json#commands",
+      "destination": "config/commands.jsonc",
+      "action": "migrated",
+      "notes": "review, commit, test. Templates verbatim. A command whose agent is not built loses its agent field instead of dangling."
+    },
+    {
+      "type": "instructions",
+      "source": "opencode/AGENTS.md",
+      "destination": "agents/_contract.md#working-discipline",
+      "action": "adapted",
+      "notes": "principles integrated into the contract every MORPHEUS agent receives. Windows/PowerShell environment section deliberately not carried over."
+    },
+    {
+      "type": "validation",
+      "source": "opencode/scripts/validate-config.ps1 (tracked in git, absent from the archive working tree)",
+      "destination": "src/config/sources.mjs, src/providers/registry.mjs, src/mcp/config.mjs, test/migration.test.mjs",
+      "action": "reimplemented",
+      "notes": "PowerShell ported to dependency-free JS validators plus tests: v1 key rejection, provider/model reference shape, permission rule fields/effects, enabled-vs-disabled, inline credential rejection."
+    },
+    {
+      "type": "skills",
+      "source": "opencode/skills/{docx,frontend-design,mcp-builder,pdf,pptx,skill-creator,webapp-testing,xlsx}",
+      "destination": "skills/{docx,frontend-design,mcp-builder,pdf,pptx,skill-creator,webapp-testing,xlsx}",
+      "action": "copied",
+      "notes": "all 221 files byte-identical to the source (verified with diff -r), including LICENSE.txt, references, templates and scripts. Metadata recorded in skills/manifest.json."
+    },
+    {
+      "type": "skills-engine",
+      "source": "n/a (new capability)",
+      "destination": "src/skills/registry.mjs, skills/manifest.json, scripts/skills.mjs, test/skills.test.mjs",
+      "action": "implemented",
+      "notes": "discovery, metadata, provenance, risk, dependency inventory, task matching, usage tracking, permission-aware approval flag."
+    },
+    {
+      "type": "attribution",
+      "source": "opencode/skills/*/LICENSE.txt",
+      "destination": "NOTICE, skills/*/LICENSE.txt",
+      "action": "preserved",
+      "notes": "all eight skills are Apache-2.0; license files kept in place and credited in NOTICE."
+    }
+  ],
+  "excluded": [
+    { "source": "opencode/service.json", "reason": "credential file (plaintext service password). Not read into any output, not migrated, not in the source repository's git history.", "kind": "secret" },
+    { "source": "opencode/secrets/ollama.key", "reason": "credential file. Path recorded, contents never read or printed.", "kind": "secret" },
+    { "source": "opencode/secrets/openrouter.key", "reason": "credential file. Path recorded, contents never read or printed.", "kind": "secret" },
+    { "source": "opencode/secrets/oneai.key", "reason": "referenced by opencode.json but absent from the archive; nothing to migrate. ONEAI_API_KEY is unconfigured until the maintainer configures it.", "kind": "secret" },
+    { "source": "opencode/opencode.json#username", "reason": "personal display identifier with no runtime meaning in MORPHEUS.", "kind": "preference" },
+    { "source": "opencode/opencode.json#default_agent (\"build\")", "reason": "the OpenCode built-in agent. MORPHEUS keeps the Ultimate Supreme Leader as its default; the built-in still exists beside the Ultimates.", "kind": "identity" },
+    { "source": "opencode/opencode.json#permissions[0] (allow *)", "reason": "a broad allow-all rule. Adopting it would weaken MORPHEUS's policy; every individual rule was translated instead.", "kind": "security" },
+    { "source": "opencode/opencode.json#$schema", "reason": "OpenCode schema URL; the generated config is not validated by that endpoint and MORPHEUS has its own validator.", "kind": "metadata" },
+    { "source": "opencode.json.bak, opencode.json.bak2", "reason": "historical variants, superseded by opencode.json. Compared to document the change history; not imported.", "kind": "superseded" },
+    { "source": "opencode/scripts/validate-config.ps1", "reason": "PowerShell script for a Windows setup; its checks were reimplemented as JS validators instead of executed or ported.", "kind": "reimplemented" },
+    { "source": "opencode/.gitignore", "reason": "its secret patterns were folded into MORPHEUS's .gitignore rather than copied.", "kind": "merged" }
+  ],
+  "verification": {
+    "tests": "npm test -> 141 tests, 0 failures",
+    "skillFilesByteIdentical": true,
+    "secretScan": "no credential-shaped strings outside test fixtures; no credential files in the repository",
+    "providerConnectivity": "not tested (no credentials used)",
+    "runtimeLoad": "not tested (no OpenCode checkout available)"
+  }
+}

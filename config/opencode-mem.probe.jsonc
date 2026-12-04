@@ -1,0 +1,55 @@
+// Probe configuration for opencode-mem. NOT a production profile.
+//
+// `scripts/check-plugin-load.mjs --mem-config config/opencode-mem.probe.jsonc`
+// copies this file into the probe sandbox as
+// `<sandbox-home>/.config/opencode/opencode-mem.jsonc`, so the probe never reads
+// or writes the real ~/.config/opencode.
+//
+// The model is a real OpenRouter free model with tool-call support, already used
+// by the OpenRouter provider in config/providers/. The credential is an env
+// reference; the probe runner exports OPENROUTER_API_KEY from
+// ~/.config/opencode/secrets/openrouter.key when that file exists.
+//
+// The local embedding model is deliberately the small 384-dimension
+// all-MiniLM-L6-v2 instead of the 768-dimension default: it proves ONNX
+// inference with a much smaller first-use download and a smaller disk footprint.
+{
+  "storagePath": "~/.opencode-mem/data",
+
+  "webServerEnabled": true,
+  "webServerPort": 4747,
+  "webServerHost": "127.0.0.1",
+
+  "embeddingModel": "Xenova/all-MiniLM-L6-v2",
+  "embeddingDimensions": 384,
+  // Quantized weights: model_quantized.onnx is ~23 MB instead of ~90 MB for
+  // fp32, which matters on the throttled link this probe runs over. The vector
+  // shape and the ONNX execution path are the same.
+  "embeddingDtype": "q8",
+
+  "autoCaptureEnabled": true,
+  // The probe exercises the manual OpenAI-compatible path directly. The host
+  // provider is configured too, so an OpenCode session can use it, but the
+  // external channel keeps the standalone capture check independent of a host.
+  "autoCaptureProviderOrder": "external-first",
+  "opencodeProvider": "openrouter",
+  "opencodeModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "memoryProvider": "openai-chat",
+  "memoryApiUrl": "https://openrouter.ai/api/v1",
+  "memoryModel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "memoryApiKey": "env://OPENROUTER_API_KEY",
+
+  "similarityThreshold": 0.4,
+  "maxMemories": 10,
+
+  // Probe runs must not mutate or delete probe data on their own, and must not
+  // race the durable install with an auto-update.
+  "autoCleanupEnabled": false,
+  "deduplicationEnabled": false,
+  "autoUpdate": false,
+  "tursoMultiprocessWal": false,
+
+  "showAutoCaptureToasts": false,
+  "showUserProfileToasts": false,
+  "showErrorToasts": false
+}

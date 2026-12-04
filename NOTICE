@@ -1,0 +1,54 @@
+# Third-party notices and provenance
+
+## OpenCode compatibility
+
+MORPHEUS is an independent CLI/runtime. It does not bundle OpenCode source code, depend on the
+OpenCode runtime, or require OpenCode to execute `morpheus run`. The optional config builder targets
+OpenCode's public configuration extension points for users who choose OpenCode as an additional host.
+
+OpenCode is a separate project: <https://github.com/anomalyco/opencode>, Copyright (c) 2025 opencode,
+licensed under the MIT License. No OpenCode source is redistributed in this repository. If you
+manually vendor an OpenCode checkout under `vendor/` for schema comparison, keep its upstream
+`LICENSE` with that checkout; `vendor/` is git-ignored.
+
+## Migrated configuration and agent material
+
+Provider definitions, MCP server definitions, permission preferences, custom commands, agent
+instructions and operating rules were adapted from the maintainer's OpenCode configuration. The
+original configuration archive is not redistributed. Credentials were replaced with environment
+variable references; no credential values are included. See `docs/OPENCODE_MIGRATION_REPORT.md` and
+`docs/MIGRATION_MANIFEST.json` for provenance and adaptation details.
+
+## Third-party skills
+
+The following skills under `skills/` were imported from OpenCode's skills collection and are
+redistributed under the Apache License, Version 2.0. Each retains its own `LICENSE.txt` and copyright notices;
+do not remove them:
+
+- `docx`
+- `frontend-design`
+- `mcp-builder`
+- `pdf`
+- `pptx`
+- `skill-creator`
+- `webapp-testing`
+- `xlsx`
+
+The following imported skills are MIT-licensed and retain their own `LICENSE` files:
+
+- `design-md` — voltagent/awesome-design-md
+- `napkin` — blader/napkin
+- `ponytail` — DietrichGebert/ponytail
+
+Per-skill provenance, license and dependency details are recorded in `skills/manifest.json` and
+`docs/SKILLS.md`.
+
+Scripts bundled inside skills may depend on third-party packages (including lxml, pypdf,
+python-pptx, openpyxl, playwright, mcp, anthropic, PyYAML, Pillow, pdf2image, pdfplumber and
+defusedxml). Those packages are not redistributed by this repository and retain their own licenses.
+
+## MORPHEUS license
+
+The MORPHEUS implementation (`src/`, `scripts/`, `policy/`, `agents/`, and project documentation)
+is licensed under the MIT License. See `LICENSE`. Third-party skill directories retain their own
+licenses as listed above.

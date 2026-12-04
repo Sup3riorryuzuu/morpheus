@@ -1,0 +1,64 @@
+// MCP servers migrated from the OpenCode configuration (opencode/opencode.json `mcp.servers`).
+// These are merged into the generated config beside MORPHEUS's own `morpheus` server; the
+// `morpheus` server is always built by MORPHEUS and must not be redefined here.
+//
+// ADAPTATIONS (see docs/MCP.md and docs/OPENCODE_MIGRATION_REPORT.md):
+//  * Windows spawn shims removed. The source wrapped every npx server as
+//    ["cmd", "/c", "npx", "-y", ...]. The runtime spawns the resolved executable directly and
+//    already handles .cmd shims on Windows, so the portable form is ["npx", "-y", ...]. Keeping
+//    "cmd /c" would fail on Linux/macOS and would route args through a second shell.
+//  * Absolute personal paths replaced by a template, which the build expands per machine:
+//    {workspace} for the project root, {home} for the OS user home. No user-specific path is
+//    committed.
+//  * The filesystem server is confined to an explicit `roots` allowlist and refuses a bare
+//    {home} root (integration audit, 2026-11-29). It no longer sees the whole home directory.
+//  * Credentials are environment references only. A literal value here is rejected by validation.
+//  * `disabled: true` is preserved exactly as in the source: importing a server never activates it.
+{
+  "servers": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "description": "Current library documentation lookup. Use it instead of guessing APIs."
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "description": "Real-browser automation for testing web applications.",
+      "timeout": 30000
+    },
+    "filesystem": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem"],
+      "roots": ["{workspace}"],
+      "description": "Filesystem access limited to the workspace allowlist in `roots`. The source exposed the whole home directory; MORPHEUS does not (integration audit, 2026-11-29)."
+    },
+    "notion": {
+      "type": "local",
+      "command": ["npx", "-y", "@notionhq/notion-mcp-server"],
+      "environment": { "NOTION_TOKEN": "{env:NOTION_TOKEN}" },
+      "disabled": true,
+      "description": "Notion pages and databases. Enable after setting NOTION_TOKEN."
+    },
+    "sentry": {
+      "type": "remote",
+      "url": "https://mcp.sentry.dev/mcp",
+      "disabled": true,
+      "description": "Sentry issues and events (remote, OAuth at the service). Disabled in the source."
+    },
+    "supabase": {
+      "type": "local",
+      "command": ["npx", "-y", "@supabase/mcp-server-supabase@latest"],
+      "environment": { "SUPABASE_ACCESS_TOKEN": "{env:SUPABASE_ACCESS_TOKEN}" },
+      "disabled": true,
+      "description": "Supabase projects and SQL. Enable after setting SUPABASE_ACCESS_TOKEN."
+    },
+    "stripe": {
+      "type": "local",
+      "command": ["npx", "-y", "@stripe/mcp", "--tools=all"],
+      "environment": { "STRIPE_SECRET_KEY": "{env:STRIPE_SECRET_KEY}" },
+      "disabled": true,
+      "description": "Stripe API access. Use a restricted test key, never a live key."
+    }
+  }
+}

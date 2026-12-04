@@ -1,0 +1,25 @@
+{
+  "name": "morpheus",
+  "version": "0.2.0",
+  "description": "Independent multi-agent AI agent platform and CLI with optional OpenCode-compatible config generation",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "bin": {
+    "morpheus": "./bin/morpheus.mjs"
+  },
+  "scripts": {
+    "test": "node --test --no-warnings=ExperimentalWarning \"test/*.test.mjs\"",
+    "test:integration": "node --test --no-warnings=ExperimentalWarning test/integration.test.mjs test/security.integration.test.mjs test/providerclient.test.mjs test/mcpclient.test.mjs test/skillsaudit.test.mjs test/shellboundary.test.mjs test/streaming.test.mjs test/cli.test.mjs",
+    "morpheus": "node bin/morpheus.mjs",
+    "build:config": "node scripts/build-config.mjs",
+    "plugin:check": "node scripts/check-plugin-load.mjs",
+    "mem:check": "node scripts/mem-operational-check.mjs",
+    "skills": "node scripts/skills.mjs",
+    "mcp": "node src/mcp/server.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs"
+  }
+}

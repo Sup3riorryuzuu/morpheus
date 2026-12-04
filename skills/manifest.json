@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "skills": {
+    "morpheus-architecture-review": {
+      "origin": "builtin",
+      "source": "morpheus",
+      "license": "MIT"
+    },
+    "morpheus-decision-analysis": {
+      "origin": "builtin",
+      "source": "morpheus",
+      "license": "MIT"
+    },
+    "morpheus-scientific-method": {
+      "origin": "builtin",
+      "source": "morpheus",
+      "license": "MIT"
+    },
+    "design-md": {
+      "origin": "imported",
+      "source": "github.com/voltagent/awesome-design-md@fcc70284",
+      "license": "MIT",
+      "runtimes": [],
+      "dependencies": [],
+      "executables": [],
+      "note": "Instructions plus one example DESIGN.md (opencode-ai). The upstream collection is 84 design systems; only the format and one reference are vendored here."
+    },
+    "docx": {
+      "origin": "imported",
+      "source": "opencode/skills/docx",
+      "license": "Apache-2.0",
+      "runtimes": ["python>=3.10"],
+      "dependencies": ["lxml", "defusedxml"],
+      "executables": ["soffice"],
+      "note": "Word documents. Conversion/preview paths call LibreOffice; XML paths need only lxml."
+    },
+    "frontend-design": {
+      "origin": "imported",
+      "source": "opencode/skills/frontend-design",
+      "license": "Apache-2.0",
+      "runtimes": [],
+      "dependencies": [],
+      "executables": [],
+      "note": "Instructions only: no scripts, no dependencies, no network."
+    },
+    "mcp-builder": {
+      "origin": "imported",
+      "source": "opencode/skills/mcp-builder",
+      "license": "Apache-2.0",
+      "runtimes": ["python>=3.10", "node>=18"],
+      "dependencies": ["anthropic", "mcp"],
+      "executables": ["node", "npx", "uv"],
+      "note": "Evaluation scripts call an LLM over the network and need ANTHROPIC_API_KEY in the skill's own process."
+    },
+    "napkin": {
+      "origin": "imported",
+      "source": "github.com/blader/napkin@27fa60a8",
+      "license": "MIT",
+      "runtimes": [],
+      "dependencies": [],
+      "executables": [],
+      "note": "Verbatim upstream text except the scratchpad path (.claude/napkin.md became .morpheus/napkin.md) and the always-on claims: upstream says the skill is active every session, but this runtime injects a skill only when it matches the task, so the file now says so. Instructions only, no scripts."
+    },
+    "pdf": {
+      "origin": "imported",
+      "source": "opencode/skills/pdf",
+      "license": "Apache-2.0",
+      "runtimes": ["python>=3.10"],
+      "dependencies": ["pypdf", "pdfplumber", "pdf2image", "Pillow"],
+      "executables": ["pdftoppm"],
+      "note": "pdf2image rendering requires poppler-utils (pdftoppm) on PATH."
+    },
+    "ponytail": {
+      "origin": "imported",
+      "source": "github.com/DietrichGebert/ponytail@ebd8654c",
+      "license": "MIT",
+      "runtimes": [],
+      "dependencies": [],
+      "executables": [],
+      "note": "Instructions only, no scripts. Upstream /ponytail slash commands do not exist here, and its 'active for the whole session' claim is rewritten: skills are loaded per task in this runtime. The lite/full/ultra levels are selected in prose instead."
+    },
+    "pptx": {
+      "origin": "imported",
+      "source": "opencode/skills/pptx",
+      "license": "Apache-2.0",
+      "runtimes": ["python>=3.10", "node>=18"],
+      "dependencies": ["python-pptx", "lxml", "defusedxml", "Pillow"],
+      "executables": ["soffice", "node"],
+      "note": "apply_theme.js runs on node; thumbnails and conversion use LibreOffice."
+    },
+    "skill-creator": {
+      "origin": "imported",
+      "source": "opencode/skills/skill-creator",
+      "license": "Apache-2.0",
+      "runtimes": ["python>=3.10"],
+      "dependencies": ["PyYAML"],
+      "executables": [],
+      "note": "Evaluation harness spawns subprocesses and needs a model provider configured for the eval run."
+    },
+    "webapp-testing": {
+      "origin": "imported",
+      "source": "opencode/skills/webapp-testing",
+      "license": "Apache-2.0",
+      "runtimes": ["python>=3.10"],
+      "dependencies": ["playwright"],
+      "executables": ["npx"],
+      "note": "Playwright drives a real browser; with_server.py starts local servers with shell=True. Treat as approval-required."
+    },
+    "xlsx": {
+      "origin": "imported",
+      "source": "opencode/skills/xlsx",
+      "license": "Apache-2.0",
+      "runtimes": ["python>=3.10"],
+      "dependencies": ["openpyxl", "lxml", "defusedxml"],
+      "executables": ["soffice"],
+      "note": "recalc.py recalculates formulas through LibreOffice; pandas is optional for bulk data."
+    }
+  }
+}

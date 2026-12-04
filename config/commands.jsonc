@@ -1,0 +1,22 @@
+// Custom commands migrated from the OpenCode configuration (opencode/opencode.json `commands`).
+// Templates are preserved verbatim: they are platform-neutral and describe the same safe
+// behaviour MORPHEUS expects.
+//
+// `/commit` deliberately stops before `git push`; pushing stays an L2 approval (policy).
+// `/review` targets the imported read-only reviewer agent when it is built in
+// (`--imported`); without it the command still runs, since the template only reads.
+{
+  "review": {
+    "description": "Review the current changes for bugs and missing tests",
+    "agent": "code-reviewer",
+    "template": "Review the current working tree changes. Run `git diff` (and `git status` for untracked files), then report concrete issues: correctness, security, error handling, and missing tests. Be concise and cite file paths."
+  },
+  "commit": {
+    "description": "Stage and commit changes with a clear message",
+    "template": "Review the working tree with `git status` and `git diff`. Stage the relevant changes and create one focused commit with a clear conventional-commit message. Do not push."
+  },
+  "test": {
+    "description": "Run the project's tests and fix failures",
+    "template": "Detect the project's test command (package.json scripts, pyproject.toml, Makefile, etc.), run the test suite, and fix any failures you introduced. Report what ran and the final result."
+  }
+}

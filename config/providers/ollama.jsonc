@@ -1,0 +1,19 @@
+// Ollama — migrated from the OpenCode configuration (added last, present in opencode.json).
+//
+// Source: opencode/opencode.json `providers.ollama`
+//   name "Ollama", env ["OLLAMA_API_KEY"], settings.baseURL "https://ollama.com/v1",
+//   settings.apiKey {file:./secrets/ollama.key}
+//
+// Local inference is optional in MORPHEUS, never required: this entry points at the hosted
+// Ollama endpoint that the source used. For a local daemon, copy this file, set baseURL to
+// http://127.0.0.1:11434/v1 and remove the credentials object; unauthenticated HTTP is loopback-only.
+//
+// CREDENTIAL: converted to a reference to OLLAMA_API_KEY; the archived key file was never read.
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "builtin": true,
+  "baseURL": "https://ollama.com/v1",
+  "credentials": { "env": "OLLAMA_API_KEY" },
+  "models": {}
+}
